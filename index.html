@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Surface | Skincare Blog Homepage</title>
+    <style>
+        :root {
+            --primary: #2d4a3e;
+            --secondary: #739072;
+            --accent: #d8c4b6;
+            --bg: #f8f6f0;
+            --card-bg: #ffffff;
+            --text: #2c3e35;
+            --text-light: #607268;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 2rem 3rem 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        header p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        nav {
+            background-color: var(--secondary);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0.8rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        .hero-card {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            margin-bottom: 3rem;
+            border-left: 6px solid var(--secondary);
+        }
+        .hero-card h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+        .hero-card p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        .articles-section h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-top: 4px solid var(--secondary);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        }
+        .card h4 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+        .fact-check {
+            background-color: #efece6;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+        }
+        .fact-check h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        .fact-check ul {
+            margin: 0;
+            padding-left: 1.2rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        .fact-check li {
+            margin-bottom: 0.5rem;
+        }
+        .fact-check a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Beyond the Surface</h1>
+        <p>Why a Simple Skincare Routine is Self-Care, Not Vanity</p>
+    </header>
+
+    <nav>
+        <!-- Added Homepage Button Links to main-homepage.html -->
+        <a href="main-homepage.html">Homepage</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="less-is-more.html">Less Is More</a>
+        <a href="skincare-for-guys.html">Skincare for Guys</a>
+        <a href="how-i-built-a-routine.html">My Routine Journey</a>
+        <a href="beauty-beneath-aesthetics.html">Beneath Aesthetics</a>
+        <a href="secret-to-healthy-skin.html">Secret to Healthy Skin</a>
+        <a href="healthy-skin-starts-with-daily-care.html">Daily Care Basics</a>
+    </nav>
+
+    <div class="container">
+        
+        <div class="hero-card">
+            <h2>Welcome to Your Mindful Skincare Guide</h2>
+            <p>We live in a world where glowing skins fill our screens, often making skincare look like an overwhelming, expensive multi-step ritual reserved for a privileged few. But beneath the layers of serums and aesthetic flat-lays lies a fundamental truth: Skincare isn't about chasing an impossible standard of "Perfection" — it is about health, protection, and daily self-respect. As the body's largest organ, our skin acts as the frontline defense between an internal system and the outside world. Understanding how to care for it properly is an essential life skill that transcends trend & vanity.</p>
+            
+            <h3>The Foundation of Skin Health & Protection</h3>
+            <p>At its core, Skincare is Healthcare. The skin functions as a vital protective barrier against environmental stressors, pollutants, and harmful UV rays. Neglecting it or falling for harsh, unverified DIY trends (using toothpaste or baking soda) can damage the skin barrier and lead to chronic irritation. A healthy routine starts with the basics: A gentle cleanser to wash away impurities without stripping natural oils, a nourishing moisturizer to lock in hydration, and — most importantly — daily broad-spectrum sunscreen to shield against premature aging and long-term damage. Protection isn't optional; it is a daily necessity.</p>
+
+            <h3>Tailored, Mindful Care Over Trends</h3>
+            <p>One size does not fit all when it comes to personal care; piling on random viral products can easily compromise your unique skin type. Effective Skincare relies on mindfulness, patience, and consistency rather than excess or chasing quick fixes. Beyond the physical benefits of using targeted treatments like salicylic acid or hyaluronic acid intentionally, taking a few minutes each day to take care of your skin transforms a routine habit into a grounding psychological reset amidst demanding school requirements and hectic daily routines.</p>
+            
+            <p><strong>Conclusion:</strong> Ultimately, taking care of our skin is an investment in your overall well-being and confidence. By stripping away the noise of consumerism and focusing on a simple, consistent, and science-backed routine—cleansing, moisturizing, and protecting—we learn to appreciate our skin for what it truly is: a resilient shield that deserves care, patience, and respect.</p>
+        </div>
+
+        <div class="articles-section">
+            <h3>Explore Our Blog Articles & Subpages</h3>
+            <div class="grid">
+                
+                <div class="card">
+                    <div>
+                        <h4>Less Is More: Skincare Made Simple</h4>
+                        <p>Discover how a simple nighttime routine featuring gentle cleansers, toners, and moisturizers can restore your skin without breaking the bank.</p>
+                    </div>
+                    <a href="less-is-more.html" class="btn">Read Article</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4>Skincare? I Thought It Wasn't for Guys</h4>
+                        <p>Breaking stereotypes and discovering that skin health and personal hygiene are universal, regardless of gender.</p>
+                    </div>
+                    <a href="skincare-for-guys.html" class="btn">Read Article</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4>How I Built a Skincare Routine That Works for Me</h4>
+                        <p>A personal journey into understanding combination skin types, finding the right products, and embracing consistency.</p>
+                    </div>
+                    <a href="how-i-built-a-routine.html" class="btn">Read Article</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4>Beauty and Care beneath Aesthetics in Understanding Skincare</h4>
+                        <p>Exploring how skincare functions as a vital biological defense and a powerful cure for mental stress and well-being.</p>
+                    </div>
+                    <a href="beauty-beneath-aesthetics.html" class="btn">Read Article</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4>Skincare: The Secret to Healthy and Confident Skin</h4>
+                        <p>Unlocking the connection between consistent daily habits, overall wellness, and bulletproof self-confidence.</p>
+                    </div>
+                    <a href="secret-to-healthy-skin.html" class="btn">Read Article</a>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <h4>Healthy Skin Starts with Daily Care</h4>
+                        <p>A practical guide detailing the essential pillars: gentle cleansing, hydration through moisturizing, and non-negotiable UV protection.</p>
+                    </div>
+                    <a href="healthy-skin-starts-with-daily-care.html" class="btn">Read Article</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="fact-check">
+            <h4>Fact Check & Reliable Sources</h4>
+            <ul>
+                <li><strong>American Academy of Dermatology (AAD):</strong> Clinical guidelines on skin barrier function & daily photoprotection. — <a href="https://www.aad.org/news/latest-in-sun-protection" target="_blank">https://www.aad.org/news/latest-in-sun-protection</a></li>
+                <li><strong>Dermatology Research & Practice:</strong> Published studies on the efficacy of simplified regimens (cleansing, moisturizing, and sunscreen). — <a href="https://academic.oup.com/skinhd/article/6/3/207/8572459?login=false" target="_blank">View Study</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Beyond the Surface Skincare Blog. All rights reserved. Designed with simplicity and health in mind.</p>
+    </footer>
+
+</body>
+</html>

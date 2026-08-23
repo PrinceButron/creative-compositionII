@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles & Horizons | Travelogues</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+
+        .traveler-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .traveler-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-action {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card-action span {
+            margin-left: 0.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .traveler-card:hover .card-action span {
+            transform: translateX(4px);
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Chronicles & Horizons</h1>
+        <p>Explore the world through the unique expeditions, stories, and journeys of our travelers.</p>
+    </header>
+
+    <main class="grid-container">
+        <!-- Kirsten's Journey -->
+        <a href="kirsten.html" class="traveler-card">
+            <div class="card-content">
+                <h3>Kirsten's Journey</h3>
+                <p>An long-awaited escape to Siargao featuring Secret Beach, Cajinugan Peak, and blue rice.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+
+        <!-- Xion's Journey -->
+        <a href="xion.html" class="traveler-card">
+            <div class="card-content">
+                <h3>Xion's Journey</h3>
+                <p>A family reunion trip to the Dinagat Islands, highlighting island hopping and the Blue Lagoon in Libjo.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+
+        <!-- James's Journey -->
+        <a href="james.html" class="traveler-card">
+            <div class="card-content">
+                <h3>James's Journey</h3>
+                <p>Exploring San Francisco, Agusan del Sur, Beto Lagoon, and witnessing the Palarong Pambansa 2026.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+
+        <!-- Prince's Journey -->
+        <a href="prince.html" class="traveler-card">
+            <div class="card-content">
+                <h3>Prince's Journey</h3>
+                <p>An unexpected adventure to Punta Beach in Malimono, Surigao del Norte, filled with sudden waves and laughter.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+
+        <!-- Fritz's Journey -->
+        <a href="fritz.html" class="traveler-card">
+            <div class="card-content">
+                <h3>Fritz's Journey</h3>
+                <p>Morning walks across Bacuag's Hanging Bridge, swimming at Little Baguio Falls, and tasting local bibingka.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+
+        <!-- Daryne's Journey -->
+        <a href="daryne.html" class="traveler-card">
+            <div class="card-content">
+                <h3>Daryne's Journey</h3>
+                <p>Scenic coastal retreats, serene escapes, and unexpected travel notes from local getaways.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+
+        <!-- Vince's Journey -->
+        <a href="vince.html" class="traveler-card">
+            <div class="card-content">
+                <h3>Vince's Journey</h3>
+                <p>All Albor! Traveling through the Philippine Sea to Kisses Islets, Starlux Beach, and Purok-3 San Antonio.</p>
+            </div>
+            <div class="card-action">Read Travelogue <span>&rarr;</span></div>
+        </a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Travelogue Collective. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

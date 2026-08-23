@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOURGLASS</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #e2e8f0;
+            --accent-color: #2b7c7c;
+            --accent-hover: #26d0dc;
+            --crt-glow: rgba(239, 68, 68, 0.2);
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* --- HOME SCREEN STYLING --- */
+        #home-screen {
+            background: radial-gradient(circle, #1a0505 0%, #050505 80%);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .home-title {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px var(--crt-glow), 0 0 30px var(--crt-glow);
+            margin-bottom: 0.5rem;
+            letter-spacing: 5px;
+        }
+
+        .home-subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .menu-btn {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.9rem 2rem;
+            font-size: 1.2rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 10px var(--crt-glow);
+            transition: all 0.3s ease-in-out;
+            width: 100%;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--accent-color);
+            color: #050505;
+            box-shadow: 0 0 20px var(--accent-color);
+            transform: scale(1.03);
+        }
+
+        /* --- VIDEO PLAYER SCREEN STYLING --- */
+        #video-screen {
+            background-color: #000;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- INTERACTIVE CHOICES OVERLAY --- */
+        .choices-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            padding: 2rem;
+            box-sizing: border-box;
+            display: none; /* Completely hidden by default */
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            border-top: 2px solid var(--accent-color);
+            z-index: 10;
+        }
+
+        .choices-prompt {
+            font-size: 1.3rem;
+            color: #f8fafc;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+            text-align: center;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            flex: 1;
+            background-color: #1e1e1e;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .choice-btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #050505;
+            box-shadow: 0 0 10px var(--crt-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio 1: Intro Theme -->
+    <audio id="bg-music" autoplay loop muted>
+        <source src="intro-music.mp3" type="audio/mpeg">
+        <source src="intro-music.wav" type="audio/wav">
+    </audio>
+
+    <!-- Audio 2: Play Theme -->
+    <audio id="play-theme" loop>
+        <source src="play-theme.mp3" type="audio/mpeg">
+        <source src="play-theme.wav" type="audio/wav">
+    </audio>
+
+    <!-- SCREEN 1: HOMESCREEN -->
+    <div id="home-screen" class="screen active">
+        <div class="home-title">HOURGLASS</div>
+        <div class="home-subtitle">AN ANALOG HORROR EXPERIENCE</div>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="startFilm()">START</button>
+            <button class="menu-btn" onclick="openExtras()">EXTRAS</button>
+            <button class="menu-btn" onclick="exitPage()">EXIT</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: FILM & INTERACTIVE CHOICES -->
+    <div id="video-screen" class="screen">
+        <div class="video-wrapper">
+            <!-- Video element -->
+            <video id="story-video">
+                <source id="vid-source" src="story-part1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <!-- Interactive Choices Popup -->
+            <div id="choices-overlay" class="choices-overlay">
+                <p class="choices-prompt" id="choice-question">PICK UP THE BASKET?</p>
+                <div class="choice-buttons" id="choice-buttons-container">
+                    <button class="choice-btn" onclick="makeChoice('fight')">[ PICK UP THE BASKET ]</button>
+                    <button class="choice-btn" onclick="makeChoice('run')">[ LEAVE IT BE ]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const homeScreen = document.getElementById('home-screen');
+        const videoScreen = document.getElementById('video-screen');
+        const storyVideo = document.getElementById('story-video');
+        const choicesOverlay = document.getElementById('choices-overlay');
+        const choiceQuestion = document.getElementById('choice-question');
+        const choiceButtonsContainer = document.getElementById('choice-buttons-container');
+        const vidSource = document.getElementById('vid-source');
+        
+        const bgMusic = document.getElementById('bg-music');
+        const playTheme = document.getElementById('play-theme');
+
+        let currentStage = 'part1';
+
+        // Global listener: Unmutes intro music on the very first interaction
+        document.addEventListener('click', function unlockAudio() {
+            if (bgMusic.muted) {
+                bgMusic.muted = false;
+                bgMusic.volume = 1.0;
+                bgMusic.play();
+            }
+            document.removeEventListener('click', unlockAudio);
+        }, { once: true });
+
+        function startFilm() {
+            // 1. Stop intro music
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+
+            // 2. Start play theme
+            playTheme.volume = 1.0;
+            playTheme.play().catch(error => {
+                console.log("Play theme audio error: ", error);
+            });
+
+            // 3. Transition screens
+            homeScreen.classList.remove('active');
+            videoScreen.classList.add('active');
+            
+            // 4. Ensure overlay stays hidden and play Part 1 video
+            currentStage = 'part1';
+            choicesOverlay.style.display = 'none';
+            vidSource.src = "story-part1.mp4"; 
+            storyVideo.load();
+            storyVideo.play();
+        }
+
+        // Listen for when any video finishes playing
+        storyVideo.addEventListener('ended', function() {
+            if (currentStage === 'part1') {
+                // Show choices only when story-part1 finishes
+                choiceQuestion.innerText = "PICK UP THE BASKET?";
+                choiceButtonsContainer.style.display = 'flex';
+                choicesOverlay.style.display = 'flex';
+            } else if (currentStage === 'ending') {
+                // Show reboot message when ending videos finish
+                choiceQuestion.innerText = "TIMELINE COLLAPSE. REBOOTING SYSTEM...";
+                choiceButtonsContainer.style.display = 'none'; 
+                choicesOverlay.style.display = 'flex';
+                
+                setTimeout(() => {
+                    location.reload(); 
+                }, 4000);
+            }
+        });
+
+        function openExtras() {
+            window.location.href = "travelogue.html"; 
+        }
+
+        function exitPage() {
+            window.location.href = "exit.html"; 
+        }
+
+        function makeChoice(decision) {
+            // Hide overlay immediately when choice is clicked
+            choicesOverlay.style.display = 'none';
+
+            // Switch to ending stage
+            currentStage = 'ending';
+
+            if (decision === 'fight') {
+                vidSource.src = "ending-fight.mp4"; 
+            } else if (decision === 'run') {
+                vidSource.src = "leave-basket.mp4"; 
+                // Stop the background/play theme audio specifically when "Leave It Be" is clicked
+                playTheme.pause();
+                playTheme.currentTime = 0;
+            }
+
+            storyVideo.load();
+            storyVideo.play();
+        }
+    </script>
+</body>
+</html>

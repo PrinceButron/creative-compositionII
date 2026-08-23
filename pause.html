@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOURGLASS - PAUSED</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #e2e8f0;
+            --accent-color: #ffffff;
+            --crt-glow: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pause-container {
+            text-align: center;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pause-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-shadow: 0 0 15px var(--crt-glow);
+            margin-bottom: 0.5rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .pause-subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .menu-btn {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.9rem 2rem;
+            font-size: 1.2rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease-in-out;
+            width: 100%;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--accent-color);
+            color: #050505;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pause Screen Background Music -->
+    <audio id="pause-bg-music" autoplay loop muted>
+        <source src="intro-music.mp3" type="audio/mpeg">
+        <source src="intro-music.wav" type="audio/wav">
+    </audio>
+
+    <div class="pause-container">
+        <div class="pause-title">PAUSED</div>
+        <div class="pause-subtitle">SYSTEM TEMPORARILY HALTED</div>
+        
+        <div class="menu-buttons">
+           
+            <button class="menu-btn" onclick="exitToHome()">[ X ] EXIT</button>
+        </div>
+    </div>
+
+    <script>
+        const pauseBgMusic = document.getElementById('pause-bg-music');
+
+        // Automatically start music or unlock audio playback on first page interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            pauseBgMusic.muted = false;
+            pauseBgMusic.volume = 1.0;
+            pauseBgMusic.play().catch(err => {
+                console.log("Autoplay restricted. Unlocking audio on user interaction...", err);
+                document.addEventListener('click', function unlockAudio() {
+                    pauseBgMusic.muted = false;
+                    pauseBgMusic.volume = 1.0;
+                    pauseBgMusic.play();
+                    document.removeEventListener('click', unlockAudio);
+                }, { once: true });
+            });
+        });
+
+        function exitToHome() {
+            // Clears saved progress and heads back to the main homepage (hourglass.html)
+            sessionStorage.removeItem('videoCurrentTime');
+            sessionStorage.removeItem('videoStage');
+            sessionStorage.removeItem('videoSrc');
+            window.location.href = "hourglass.html";
+        }
+    </script>
+</body>
+</html>

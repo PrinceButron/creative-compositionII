@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educ.ph | Secondary ILAW Lesson Plan Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @media print {
+            body { background: white; }
+            header, form, #actionToolbar, footer { display: none !important; }
+            main { display: block !important; padding: 0 !important; max-width: 100% !important; }
+            #outputArea { border: none !important; box-shadow: none !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">Educ.<span class="text-amber-400">ph</span></h1>
+                <p class="text-xs text-blue-200">Secondary Level ILAW Format Lesson Plan Generator (JHS & SHS)</p>
+            </div>
+            <span class="text-xs bg-amber-500 text-slate-950 font-bold px-3 py-1 rounded-full border border-amber-600">ILAW Framework Aligned</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-6 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Input Form Section -->
+        <section class="lg:col-span-5 bg-white p-6 rounded-xl shadow-sm border border-slate-200 h-fit">
+            <h2 class="text-lg font-semibold text-slate-900 mb-4 pb-2 border-b border-slate-100">ILAW Parameters</h2>
+            
+            <form id="lessonForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Educational Tier</label>
+                    <select id="tier" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" onchange="updateOptions()">
+                        <option value="jhs">Junior High School (JHS - Gr. 7-10)</option>
+                        <option value="shs">Senior High School (SHS - Gr. 11-12)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Grade Level & Section</label>
+                    <select id="gradeLevel" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option value="Grade 7 - St. Matthew">Grade 7 - St. Matthew (MATATAG)</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Learning Area / Subject</label>
+                    <input type="text" id="subject" placeholder="e.g., English 7, General Mathematics, Oral Communication" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Name of Lesson / Topic</label>
+                    <input type="text" id="topic" placeholder="e.g., Analyzing Sound Devices in Poetry" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Learning Competency (MELCs)</label>
+                    <textarea id="competency" rows="2" placeholder="e.g., Explain how elements specific to a genre contribute to the theme..." class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Quarter / Week</label>
+                        <input type="text" id="term" value="Q1 / Week 3" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">No. of Sessions</label>
+                        <input type="text" id="sessions" value="4 Sessions" class="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition text-sm shadow-sm">
+                    Generate ILAW Lesson Plan
+                </button>
+            </form>
+        </section>
+
+        <!-- Output Display Section -->
+        <section class="lg:col-span-7 bg-white p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div id="outputArea">
+                <div class="text-center py-20 text-slate-400">
+                    <svg class="mx-auto h-12 w-12 text-slate-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <p class="text-sm font-medium">Fill out the parameters and generate your ILAW formatted lesson plan.</p>
+                </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div id="actionToolbar" class="hidden pt-6 mt-6 border-t border-slate-100 flex justify-end gap-3">
+                <button onclick="window.print()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-lg transition">
+                    Print / Save as PDF
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-4 text-center text-xs text-slate-500">
+        Educ.ph &bull; Secondary ILAW Lesson Plan Generator &bull; DepEd Compliant Framework
+    </footer>
+
+    <!-- Script to handle ILAW formatting logic -->
+    <script>
+        function updateOptions() {
+            const tier = document.getElementById('tier').value;
+            const gradeSelect = document.getElementById('gradeLevel');
+            gradeSelect.innerHTML = '';
+
+            if (tier === 'jhs') {
+                ['Grade 7 - MATATAG', 'Grade 8', 'Grade 9', 'Grade 10'].forEach(grade => {
+                    let opt = document.createElement('option');
+                    opt.value = grade;
+                    opt.textContent = grade;
+                    gradeSelect.appendChild(opt);
+                });
+            } else {
+                ['Grade 11 (Core/Specialized)', 'Grade 12 (Core/Specialized)'].forEach(grade => {
+                    let opt = document.createElement('option');
+                    opt.value = grade;
+                    opt.textContent = grade;
+                    gradeSelect.appendChild(opt);
+                });
+            }
+        }
+
+        document.getElementById('lessonForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const tier = document.getElementById('tier').value.toUpperCase();
+            const grade = document.getElementById('gradeLevel').value;
+            const subject = document.getElementById('subject').value;
+            const topic = document.getElementById('topic').value;
+            const competency = document.getElementById('competency').value;
+            const term = document.getElementById('term').value;
+            const sessions = document.getElementById('sessions').value;
+
+            const outputHTML = `
+                <div class="space-y-6 text-sm text-slate-700 leading-relaxed">
+                    <!-- Metadata Header -->
+                    <div class="border-b-2 border-blue-900 pb-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">ILAW FRAMEWORK (${tier})</span>
+                                <h2 class="text-lg font-bold text-slate-900 mt-1">${topic}</h2>
+                            </div>
+                            <div class="text-right text-xs text-slate-500">
+                                <p><strong>Term/Date:</strong> ${term}</p>
+                                <p><strong>Sessions:</strong> ${sessions}</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-3 text-xs text-slate-600 bg-slate-50 p-2.5 rounded border border-slate-200">
+                            <div><strong>Learning Area:</strong> ${subject}</div>
+                            <div><strong>Grade Level & Section:</strong> ${grade}</div>
+                            <div class="col-span-2"><strong>Declaration of AI Use:</strong> Assisted Generation (Verified for Curriculum Alignment)</div>
+                        </div>
+                    </div>
+
+                    <!-- I - INTENTIONS -->
+                    <div>
+                        <h3 class="font-bold text-blue-900 text-sm tracking-wide uppercase border-b border-blue-200 pb-1 mb-2">I. INTENTIONS</h3>
+                        <div class="space-y-2 pl-2">
+                            <p><strong>Learning Competency:</strong> ${competency}</p>
+                            <p><strong>Learning Objectives:</strong></p>
+                            <ul class="list-disc pl-5 space-y-1 text-xs">
+                                <li><strong>Cognitive:</strong> Identify, analyze, and dissect core structures related to ${topic}.</li>
+                                <li><strong>Affective:</strong> Appreciate the value of historical and functional contexts in ${subject}.</li>
+                                <li><strong>Psychomotor:</strong> Create a contextualized performance task reflecting mastery of the competencies.</li>
+                            </ul>
+                            <p class="text-xs mt-1"><strong>Learner Context:</strong> Diverse secondary learners with varying reading comprehension levels; contextualized examples will bridge foundational gaps.</p>
+                        </div>
+                    </div>
+
+                    <!-- L - LEARNING EXPERIENCES -->
+                    <div>
+                        <h3 class="font-bold text-blue-900 text-sm tracking-wide uppercase border-b border-blue-200 pb-1 mb-2">II. LEARNING EXPERIENCES</h3>
+                        <div class="space-y-3 pl-2">
+                            <div class="bg-slate-50 p-3 rounded border border-slate-100">
+                                <strong class="text-blue-900 block text-xs uppercase mb-1">A. Pre-Lesson (Review, Motivation, Engagement)</strong>
+                                <p class="text-xs">Quick review of prerequisite concepts followed by a 5-minute interactive motivation puzzle or primer linked directly to ${topic}.</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded border border-slate-100">
+                                <strong class="text-blue-900 block text-xs uppercase mb-1">B. Flow (Presentation & Guided Concept Building)</strong>
+                                <ul class="list-disc pl-4 text-xs space-y-1">
+                                    <li><strong>Development of Concept/Skills:</strong> Direct instruction and scaffolding using localized texts/examples.</li>
+                                    <li><strong>Processing & Abstraction:</strong> Interactive class dialogue to unpack underlying principles of ${topic}.</li>
+                                    <li><strong>Guided & Independent Practice:</strong> Collaborative small-group tasks addressing tiered problem sets or creative output design.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded border border-slate-100">
+                                <strong class="text-blue-900 block text-xs uppercase mb-1">C. Learning Resources & Integration</strong>
+                                <p class="text-xs">DepEd Curriculum Guide, MELCs matrix, instructional slides, localized worksheets. Cross-disciplinary integration with Values Education/GMRC.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- A - ASSESSING LEARNING -->
+                    <div>
+                        <h3 class="font-bold text-blue-900 text-sm tracking-wide uppercase border-b border-blue-200 pb-1 mb-2">III. ASSESSING LEARNING</h3>
+                        <div class="space-y-2 pl-2">
+                            <div class="bg-amber-50 p-3 rounded border border-amber-200 text-amber-900 text-xs">
+                                <p><strong>Formative Assessment:</strong> 5-item structured quiz or short rubric-based skills check mapped cleanly to the learning objectives.</p>
+                                <p class="mt-1"><strong>Exit Ticket:</strong> "One big takeaway or lingering question I have about ${topic} is..."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- W - WAYS FORWARD -->
+                    <div>
+                        <h3 class="font-bold text-blue-900 text-sm tracking-wide uppercase border-b border-blue-200 pb-1 mb-2">IV. WAYS FORWARD</h3>
+                        <div class="space-y-2 pl-2 text-xs">
+                            <p><strong>Extended Learning Opportunities:</strong> Remediation exercises for learners needing reinforcement; extension reading/tasks for advanced learners.</p>
+                            <p><strong>Teacher Reflection:</strong> Reflect on learner engagement levels, rate of competency mastery, and necessary adjustments for subsequent sessions.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('outputArea').innerHTML = outputHTML;
+            document.getElementById('actionToolbar').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

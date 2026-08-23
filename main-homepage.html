@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Main Homepage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #090d16;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 850px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 50px;
+            color: #38bdf8;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #f8fafc 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: #94a3b8;
+            font-size: 1.15rem;
+            margin-bottom: 45px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        .nav-button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 35px 20px;
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .nav-button span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #94a3b8;
+            transition: color 0.3s ease;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 12px 35px rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+        }
+
+        .nav-button:hover::before {
+            opacity: 1;
+        }
+
+        .nav-button:hover span {
+            color: #cbd5e1;
+        }
+
+        footer {
+            margin-top: 70px;
+            color: #64748b;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="badge">Welcome Hub</div>
+        <h1>Explore My <span>Digital Space</span></h1>
+        <p>Select a destination below to navigate through your portfolio pages.</p>
+
+        <div class="nav-grid">
+            <!-- Hourglass Game Button -->
+            <a href="hourglass.html" class="nav-button" id="hourglass-btn">
+                ⏳ Hourglass Game
+                <span>Play the interactive game</span>
+            </a>
+
+            <!-- Travelogue Button -->
+            <a href="travelogue.html" class="nav-button">
+                ✈️ Travelogue
+                <span>Explore personal journeys</span>
+            </a>
+
+            <!-- Blog Button -->
+            <a href="index.html" class="nav-button">
+                📝 Blog
+                <span>Read thoughts & posts</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hidden audio element -->
+    <audio id="bg-audio" src="background-music.mp3" loop></audio>
+
+    <footer>
+        &copy; 2026 Creative Composition II. All rights reserved.
+    </footer>
+
+    <script>
+        document.getElementById('hourglass-btn').addEventListener('click', function(e) {
+            // Tell the next page that music should play
+            localStorage.setItem('playMusic', 'true');
+        });
+    </script>
+
+</body>
+</html>
